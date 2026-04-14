@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Coffee</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="header-container">
+        <div class="logo">Novo Coffee</div>
+
+        <div class="header-right">
+            <a href="https://yandex.ru/maps/-/CPv4Q8ox" class="map-link">Найти на картах</a>
+            <a href="https://t.me/novo_coffee" class="header-icon"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://vk.me/join/AZQ1d1cODR4HWq_8soGj3Amc" class="header-icon"><i class="fab fa-vk"></i></a>
+        </div>
+    </div>
+</header>
+
+<section class="main-banner">
+    <div class="banner-overlay"></div>
+
+    <div class="banner-content">
+        <h1>Novo Coffee</h1>
+        <p class="address">Бухарестская 78 (м. Международная)</p>
+        <p class="description">Свежеобжаренный кофе и тёплая атмосфера в каждой чашке.</p>
+
+        <div class="button-group">
+            <a href="https://yandex.ru/maps/-/CPv4Q8ox" class="main-button">Найти на карте</a>
+        </div>
+
+        <div class="social-center">
+            <a href="https://t.me/novo_coffee" class="circle-button"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://vk.me/join/AZQ1d1cODR4HWq_8soGj3Amc" class="circle-button"><i class="fab fa-vk"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="container reveal-wrap">
+    <h2 class="section-title">Отзывы</h2>
+    <div class="reviews-grid">
+        <div class="review-card reveal-item">
+            <h3>Дарья А.</h3>
+            <p>Любимая кофейня у дома. Быстро и вкусно готовят, очень отзывчивые бариста. Всегда желают хорошего дня) Брала латте и флэт — всё вкусно. Захожу почти каждый день</p>
+        </div>
+        <div class="review-card reveal-item">
+            <h3>Настя М.</h3>
+            <p>Кофе вкусное, быстро готовят, ценник средний или чуть ниже среднего, сотрудники всегда приветливые и проконсультируют и расскажут что по напиткам.</p>
+        </div>
+        <div class="review-card reveal-item">
+            <h3>Ольга К.</h3>
+            <p>Милое место! Вежливые сотрудники! Отдельное спасибо Глории за вкусные коктейли! Большой ассортимент топингов к кофе и коктейлям! Рекомендую , как место для перекуса и отдыха!</p>
+        </div>
+    </div>
+</section>
+
+<section class="container reveal-wrap">
+    <h2 class="section-title">Галерея</h2>
+    <div class="gallery-grid">
+
+        <div class="gallery-item"><img src="novocoffee_view(1).png" onclick="openLightbox(0)"></div>
+        <div class="gallery-item"><img src="novocoffee_view(2).png" onclick="openLightbox(1)"></div>
+        <div class="gallery-item"><img src="novocoffee_view(3).png" onclick="openLightbox(2)"></div>
+        <div class="gallery-item"><img src="novocoffee_view(4).png" onclick="openLightbox(3)"></div>
+        <div class="gallery-item"><img src="novocoffee_view(5).png" onclick="openLightbox(4)"></div>
+        <div class="gallery-item"><img src="novocoffee_view(6).png" onclick="openLightbox(5)"></div>
+
+    </div>
+</section>
+
+<section class="container reveal-wrap">
+    <h2 class="section-title">Меню</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="novocoffee_menu.png" onclick="openLightbox('menu')">
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <p>&copy; 2026 Novo Coffee. Бухарестская 78 (м. Международная)</p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <span class="close-btn" onclick="closeLightbox()">×</span>
+    <span class="arrow left" onclick="showPrev()">❮</span>
+    <img id="lightbox-img">
+    <span class="arrow right" onclick="showNext()">❯</span>
+</div>
+
+<script>
+const images = [
+    "novocoffee_view(1).png",
+    "novocoffee_view(2).png",
+    "novocoffee_view(3).png",
+    "novocoffee_view(4).png",
+    "novocoffee_view(5).png",
+    "novocoffee_view(6).png"
+];
+
+let currentIndex = 0;
+
+function openLightbox(index) {
+    if (index === 'menu') {
+        document.getElementById('lightbox-img').src = "novocoffee_menu.png";
+        document.getElementById('lightbox').classList.add('active');
+        return;
+    }
+    currentIndex = index;
+    document.getElementById('lightbox-img').src = images[currentIndex];
+    document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+}
+
+function showNext() {
+    currentIndex = (currentIndex + 1) % images.length;
+    document.getElementById('lightbox-img').src = images[currentIndex];
+}
+
+function showPrev() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    document.getElementById('lightbox-img').src = images[currentIndex];
+}
+</script>
+
+</body>
+</html>

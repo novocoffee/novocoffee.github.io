@@ -1,0 +1,290 @@
+:root {
+    --bg-color: #4A5F29;
+    --text-color: #FDFBF7;
+    --header-bg: #405223;
+    --card-bg: #577030;
+    --accent-color: #E3D2B4;
+    --header-height: 70px;
+}
+
+/* СБРОС */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0; /* фикс отступа сверху */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Playfair Display', serif;
+    line-height: 1.6;
+}
+
+/* ШАПКА */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* ПРАВАЯ ЧАСТЬ ХЕДЕРА */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.map-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.header-icon {
+    color: white;
+    font-size: 1.2rem;
+    opacity: 0.85;
+    transition: 0.3s;
+}
+
+.header-icon:hover {
+    opacity: 1;
+}
+
+/* БАННЕР */
+.main-banner {
+    position: relative;
+    height: 80vh;
+    margin-top: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image: url("novocoffee_mainview.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    text-align: center;
+}
+
+.banner-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.banner-content h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+    margin-bottom: 10px;
+}
+
+.address {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+/* КНОПКИ */
+.button-group {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.main-button {
+    padding: 14px 35px;
+    background-color: var(--accent-color);
+    color: #3A4524;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: scale(1.05);
+}
+
+/* СОЦ СЕТИ ПОД ТЕКСТОМ */
+.social-center {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.circle-button {
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    backdrop-filter: blur(4px);
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.circle-button:hover {
+    background: var(--accent-color);
+    color: #3A4524;
+    transform: translateY(-3px);
+}
+
+/* КОНТЕНТ */
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+/* ОТЗЫВЫ */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* ГАЛЕРЕЯ (3×3 фикс) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+
+/* ФУТЕР (НЕ МЕНЯЛ) */
+.footer {
+    background-color: var(--header-bg);
+    padding: 25px 0 !important;
+    text-align: center;
+    margin-top: 40px !important;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* LIGHTBOX */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+/* СТРЕЛКИ */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+}
+
+.arrow.left {
+    left: 20px;
+}
+
+.arrow.right {
+    right: 20px;
+}
+
+/* КРЕСТИК */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+/* АДАПТИВ */
+@media (max-width: 768px) {
+    .banner-content h1 {
+        font-size: 2rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
